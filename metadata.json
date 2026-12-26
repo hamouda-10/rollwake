@@ -1,0 +1,8 @@
+{
+  "name": "Rollwake",
+  "description": "A film photo lab for people who still love the process.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

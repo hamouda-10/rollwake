@@ -1,0 +1,3029 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Rollwake | Film photo lab</title>
+  <meta name="description" content="A film photo lab for people who still love the process." />
+  <meta property="og:title" content="Rollwake | Film photo lab" />
+  <meta property="og:description" content="A film photo lab for people who still love the process." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    @font-face {
+      font-family: "Montserrat";
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url("https://fonts.gstatic.com/s/montserrat/v31/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCuM73w5aXo.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Hanken Grotesk";
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+      src: url("https://fonts.gstatic.com/s/hankengrotesk/v12/ieVq2YZDLWuGJpnzaiwFXS9tYvBRzyFLlZg_f_Ncs2Zq5vBM.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Hanken Grotesk";
+      font-style: normal;
+      font-weight: 600;
+      font-display: block;
+      src: url("https://fonts.gstatic.com/s/hankengrotesk/v12/ieVq2YZDLWuGJpnzaiwFXS9tYvBRzyFLlZg_f_NcbWFq5vBM.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Nothing You Could Do";
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+      src: url("https://fonts.gstatic.com/s/nothingyoucoulddo/v21/oY1B8fbBpaP5OX3DtrRYf_Q2BPB1SnfZb3OOnVs.woff2") format("woff2");
+    }
+
+    :root {
+      --bg: #161616;
+      --text: #F2F2F2;
+      --para: #A3A3A3;
+      --label: #8F8F8F;
+      --line: #2D2D2D;
+      --card: #1D1D1D;
+      --paper: #FBFAF7;
+      --unpaper: #EFECE4;
+      --back: #F4F0E6;
+      --ink: #26231F;
+      --hover: #FF6A4D;
+      --u: 1px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+      font-weight: 400;
+      min-height: 100svh;
+      overflow-x: hidden;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    button, a {
+      font: inherit;
+      color: inherit;
+      text-decoration: none;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    button:focus, a:focus {
+      outline: none;
+    }
+
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 4px;
+    }
+
+    .app {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      min-height: max(100svh, calc(760 * var(--u)));
+      background: var(--bg);
+      opacity: 0;
+    }
+
+    .app.ready {
+      opacity: 1;
+    }
+
+    body.short-landscape .app {
+      min-height: max(100svh, calc(980 * var(--u)));
+    }
+
+    /* Upper pocket stage */
+    .stage {
+      position: relative;
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: calc(494 * var(--u));
+      overflow: hidden;
+    }
+
+    /* Nav */
+    .nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: max(44px, calc(58 * var(--u)));
+      padding: calc(18 * var(--u)) calc(44 * var(--u)) 0 calc(53 * var(--u));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    .nav a, .nav button {
+      pointer-events: auto;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: calc(11 * var(--u));
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      font-size: max(17px, calc(25 * var(--u)));
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .logo svg {
+      width: 1.12em;
+      height: 1.12em;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: calc(49 * var(--u));
+    }
+
+    .nav-link {
+      font-family: "Hanken Grotesk", system-ui, sans-serif;
+      font-weight: 600;
+      font-size: max(12px, calc(17.5 * var(--u)));
+      color: var(--text);
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible,
+    .nav-link.active {
+      color: var(--hover);
+    }
+
+    /* Hero copy */
+    .headline-top {
+      position: absolute;
+      left: calc(53 * var(--u));
+      top: calc(96 * var(--u));
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      font-size: calc(47 * var(--u));
+      line-height: calc(48 * var(--u));
+      letter-spacing: -0.012em;
+      color: var(--text);
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    .para-wrap {
+      position: absolute;
+      right: calc(44 * var(--u));
+      top: calc(100 * var(--u));
+      width: calc(548 * var(--u));
+      display: grid;
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    .para-item {
+      grid-area: 1 / 1;
+      font-family: "Hanken Grotesk", system-ui, sans-serif;
+      font-weight: 400;
+      font-size: max(14px, calc(24 * var(--u)));
+      line-height: 1.3;
+      color: var(--para);
+      opacity: 0;
+      transform: translate3d(0, -6px, 0);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      pointer-events: none;
+    }
+
+    .para-item.leaving {
+      opacity: 0;
+      transform: translate3d(0, 6px, 0);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .para-item.is-active {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 0.22s ease 0.1s, transform 0.22s ease 0.1s;
+    }
+
+    /* Entrance animation */
+    .intro-el {
+      opacity: 0;
+      transform: translate3d(0, calc(26 * var(--u)), 0);
+    }
+
+    .app.ready .intro-el {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 1s cubic-bezier(0.16, 0.8, 0.3, 1), transform 1s cubic-bezier(0.16, 0.8, 0.3, 1);
+    }
+
+    .app.ready .intro-logo { transition-delay: 0s; }
+    .app.ready .intro-nav { transition-delay: 0.06s; }
+    .app.ready .intro-headline { transition-delay: 0.1s; }
+    .app.ready .intro-para { transition-delay: 0.18s; }
+    .app.ready .intro-cols { transition-delay: 0.3s; }
+    .app.ready .intro-footer-h1 { transition-delay: 0.38s; }
+
+    /* Print layer */
+    .prints-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .print-card {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: center center;
+      background: var(--paper);
+      box-shadow: 0 calc(8 * var(--u)) calc(26 * var(--u)) rgba(0, 0, 0, 0.28);
+      padding: 0;
+      overflow: hidden;
+      pointer-events: auto;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      will-change: transform;
+    }
+
+    .print-card.is-hidden {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    .print-card.is-dragging {
+      cursor: grabbing;
+    }
+
+    .print-inner {
+      position: absolute;
+      background: var(--unpaper);
+      overflow: hidden;
+    }
+
+    .print-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      opacity: 0;
+      filter: grayscale(1) brightness(2.6) contrast(1.5);
+    }
+
+    /* Contact card */
+    .print-card.is-card {
+      background: var(--card);
+      box-shadow: 0 calc(8 * var(--u)) calc(26 * var(--u)) rgba(0, 0, 0, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.035);
+    }
+
+    .card-face {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .card-note {
+      position: absolute;
+      top: 15.5%;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: "Nothing You Could Do", cursive;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.86;
+      transform: rotate(-7deg);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .card-note span {
+      display: block;
+    }
+
+    .card-note .ln2 {
+      transform: translateX(-3%);
+    }
+
+    .card-note .ln3 {
+      transform: translateX(-7%);
+    }
+
+    .mascot-wrap {
+      position: absolute;
+      width: 58%;
+      right: 7%;
+      bottom: 2.5%;
+      transform-origin: 50% 96%;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .mascot-wrap.interactive {
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .mascot-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .mascot-eye {
+      position: absolute;
+      top: 41.4%;
+      width: 12.4%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .mascot-eye.left {
+      left: 38.7%;
+    }
+
+    .mascot-eye.right {
+      left: 60.1%;
+    }
+
+    /* Adjust eye positions: 12.4% circles whose left edges are at 32.5% and 53.9% from left, top edge at 41.4% */
+    .mascot-eye.top-edge {
+      transform: none;
+      top: 41.4%;
+    }
+    .mascot-eye.top-edge.left {
+      left: 32.5%;
+    }
+    .mascot-eye.top-edge.right {
+      left: 53.9%;
+    }
+
+    .mascot-pupil {
+      position: relative;
+      width: 58%;
+      height: 58%;
+      border-radius: 50%;
+      background: #161616;
+      will-change: transform;
+    }
+
+    .mascot-pupil::after {
+      content: "";
+      position: absolute;
+      width: 30%;
+      height: 30%;
+      top: 18%;
+      left: 18%;
+      border-radius: 50%;
+      background: #FFFFFF;
+    }
+
+    .mascot-lid {
+      position: absolute;
+      inset: -1px;
+      background: #EFE7D6;
+      border-bottom: 1.5px solid #2A241E;
+      transform-origin: top center;
+      transform: scaleY(0);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    /* Mobile hint pill */
+    .rail-hint {
+      position: absolute;
+      left: 50%;
+      bottom: calc(18 * var(--u));
+      transform: translate(-50%, 8px);
+      display: none;
+      align-items: center;
+      gap: 7px;
+      background: #F2F2F2;
+      color: #161616;
+      font-family: "Hanken Grotesk", system-ui, sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      line-height: 1;
+      padding: 9px 14px;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 35;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      white-space: nowrap;
+    }
+
+    .rail-hint svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .rail-hint.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Footer */
+    .footer {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      background: var(--bg);
+      border-top: 1px solid var(--line);
+      min-height: calc(266 * var(--u));
+      padding: calc(66 * var(--u)) calc(44 * var(--u)) calc(34 * var(--u)) calc(53 * var(--u));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: calc(32 * var(--u));
+    }
+
+    .footer-cols {
+      display: flex;
+      align-items: flex-start;
+      align-self: flex-start;
+    }
+
+    .footer-col {
+      min-width: calc(164 * var(--u));
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .footer-col:first-child {
+      min-width: calc(181 * var(--u));
+    }
+
+    .footer-label {
+      font-family: "Hanken Grotesk", system-ui, sans-serif;
+      font-weight: 600;
+      font-size: max(11px, calc(12.5 * var(--u)));
+      letter-spacing: 0.07em;
+      color: var(--label);
+      margin-bottom: calc(12 * var(--u));
+      text-transform: uppercase;
+    }
+
+    .footer-link {
+      font-family: "Hanken Grotesk", system-ui, sans-serif;
+      font-weight: 400;
+      font-size: max(12.5px, calc(18 * var(--u)));
+      line-height: max(24px, calc(28 * var(--u)));
+      color: var(--text);
+      text-align: left;
+      transition: color 0.2s ease;
+    }
+
+    .footer-link:hover,
+    .footer-link:focus-visible,
+    .footer-link.active {
+      color: var(--hover);
+    }
+
+    .footer-h1 {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      font-size: calc(60 * var(--u));
+      line-height: calc(63 * var(--u));
+      letter-spacing: -0.012em;
+      text-align: right;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    /* Modal / Opened Print */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .modal-backdrop.is-open {
+      pointer-events: auto;
+    }
+
+    .modal-dark {
+      position: absolute;
+      inset: 0;
+      background: rgba(12, 12, 12, 0.93);
+      opacity: 0;
+    }
+
+    .modal-safelight {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(75% 80% at 50% 42%, rgba(168, 18, 8, 0.78) 0%, rgba(74, 6, 3, 0.86) 55%, rgba(24, 3, 2, 0.95) 100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .modal-stage {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      perspective: 1800px;
+    }
+
+    .modal-print-pos {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: center center;
+      pointer-events: auto;
+      touch-action: none;
+      will-change: transform;
+      cursor: pointer;
+    }
+
+    .modal-print-flipper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .modal-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52);
+    }
+
+    .modal-front {
+      background: var(--paper);
+    }
+
+    .modal-front.is-card {
+      background: var(--card);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52), inset 0 0 0 1px rgba(255, 255, 255, 0.035);
+    }
+
+    .modal-photo-slot {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: var(--unpaper);
+      overflow: hidden;
+    }
+
+    .modal-fallback-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    #dev-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    .modal-back {
+      background: var(--back);
+      color: var(--ink);
+      transform: rotateY(180deg);
+      font-family: "Nothing You Could Do", cursive;
+      font-weight: 400;
+    }
+
+    .modal-back-note {
+      position: absolute;
+      top: 11%;
+      left: 9%;
+      right: 8%;
+      line-height: 1.95;
+      transform: rotate(-2.5deg);
+      transform-origin: left top;
+      color: var(--ink);
+      pointer-events: none;
+    }
+
+    .modal-back-note span {
+      display: block;
+    }
+
+    .modal-back-sig {
+      position: absolute;
+      right: 9%;
+      bottom: 8%;
+      transform: rotate(-4deg);
+      color: var(--ink);
+      pointer-events: none;
+    }
+
+    .modal-controls {
+      position: fixed;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      z-index: 210;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-controls.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-hint {
+      font-family: "Hanken Grotesk", system-ui, sans-serif;
+      font-weight: 600;
+      font-size: clamp(14px, calc(17 * var(--u)), 22px);
+      color: var(--text);
+      text-align: center;
+      line-height: 1.3;
+      padding: 0 20px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-close-btn {
+      font-family: "Hanken Grotesk", system-ui, sans-serif;
+      font-weight: 400;
+      font-size: clamp(13px, calc(15 * var(--u)), 19px);
+      color: #CFCFCF;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      padding: 6px 12px;
+      transition: color 0.18s ease;
+    }
+
+    .modal-close-btn:hover,
+    .modal-close-btn:focus-visible {
+      color: #FFFFFF;
+    }
+
+    /* Hidden offscreen prewarm host for the single WebGL canvas */
+    #canvas-park {
+      position: fixed;
+      left: -9999px;
+      top: -9999px;
+      width: 64px;
+      height: 104px;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    /* Portrait / Phones & Upright Tablets (w / h <= 21 / 20) */
+    body.is-portrait .app {
+      min-height: 100svh;
+    }
+
+    body.is-portrait .stage {
+      min-height: calc(540 * var(--u));
+      touch-action: pan-y;
+    }
+
+    body.is-portrait .nav {
+      height: max(40px, calc(48 * var(--u)));
+      padding: calc(14 * var(--u)) calc(20 * var(--u)) 0 calc(20 * var(--u));
+    }
+
+    body.is-portrait .logo {
+      font-size: calc(18 * var(--u));
+      gap: calc(7 * var(--u));
+    }
+
+    body.is-portrait .nav-links {
+      gap: calc(15 * var(--u));
+    }
+
+    body.is-portrait .nav-link {
+      font-size: calc(13.5 * var(--u));
+    }
+
+    body.is-portrait .headline-top {
+      left: calc(20 * var(--u));
+      top: calc(74 * var(--u));
+      font-size: calc(34 * var(--u));
+      line-height: calc(36 * var(--u));
+    }
+
+    body.is-portrait .para-wrap {
+      left: calc(20 * var(--u));
+      right: calc(20 * var(--u));
+      top: calc(194 * var(--u));
+      width: auto;
+    }
+
+    body.is-portrait .para-item {
+      font-size: max(13px, calc(15 * var(--u)));
+      line-height: 1.35;
+    }
+
+    body.is-portrait .rail-hint {
+      display: inline-flex;
+    }
+
+    body.is-portrait .footer {
+      flex-direction: column-reverse;
+      align-items: flex-start;
+      min-height: auto;
+      padding: calc(34 * var(--u)) calc(20 * var(--u)) calc(32 * var(--u));
+      gap: calc(28 * var(--u));
+    }
+
+    body.is-portrait .footer-h1 {
+      font-size: calc(37 * var(--u));
+      line-height: calc(40 * var(--u));
+      text-align: left;
+    }
+
+    body.is-portrait .footer-cols {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    body.is-portrait .footer-col,
+    body.is-portrait .footer-col:first-child {
+      min-width: 0;
+    }
+
+    body.is-portrait .footer-link {
+      font-size: calc(15 * var(--u));
+      line-height: calc(26 * var(--u));
+    }
+
+    /* Portrait >= 600px wide (upright tablets) */
+    body.is-portrait.is-tablet .stage {
+      min-height: calc(392 * var(--u));
+    }
+
+    body.is-portrait.is-tablet .headline-top {
+      font-size: calc(31 * var(--u));
+      line-height: calc(33 * var(--u));
+    }
+
+    body.is-portrait.is-tablet .para-wrap {
+      left: auto;
+      right: calc(20 * var(--u));
+      top: calc(74 * var(--u));
+      width: 46%;
+    }
+
+    body.is-portrait.is-tablet .para-item {
+      font-size: calc(13 * var(--u));
+      line-height: 1.35;
+    }
+
+    body.is-portrait.is-tablet .footer {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(34 * var(--u)) calc(20 * var(--u)) calc(30 * var(--u));
+      gap: calc(20 * var(--u));
+    }
+
+    body.is-portrait.is-tablet .footer-cols {
+      width: auto;
+      gap: calc(28 * var(--u));
+    }
+
+    body.is-portrait.is-tablet .footer-h1 {
+      font-size: calc(29 * var(--u));
+      line-height: calc(32 * var(--u));
+      text-align: right;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .intro-el {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .para-item {
+        transition: none !important;
+      }
+      .rail-hint {
+        transition: none !important;
+      }
+      .modal-controls {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <main class="stage" id="stage">
+      <header class="nav" role="banner">
+        <a href="#top" class="logo intro-el intro-logo" id="logo-link" aria-label="Rollwake home">
+          <svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="8" width="11" height="16" rx="1.5"/>
+            <rect x="8" y="4" width="5" height="4" rx="0.8"/>
+            <path d="M16 11h7a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-7"/>
+            <circle cx="19.5" cy="13.8" r="0.6" fill="currentColor" stroke="none"/>
+            <circle cx="19.5" cy="17.2" r="0.6" fill="currentColor" stroke="none"/>
+          </svg>
+          <span>Rollwake</span>
+        </a>
+        <nav class="nav-links intro-el intro-nav" aria-label="Primary">
+          <button type="button" class="nav-link" data-print="0">Lab</button>
+          <button type="button" class="nav-link" data-print="3">Pricing</button>
+          <button type="button" class="nav-link" data-print="5">About</button>
+          <button type="button" class="nav-link" data-print="2">Contact</button>
+        </nav>
+      </header>
+
+      <h2 class="headline-top intro-el intro-headline">
+        Load. Shoot.<br>
+        Soak. Hang.<br>
+        Repeat.
+      </h2>
+
+      <div class="para-wrap intro-el intro-para" id="para-wrap" aria-live="polite"></div>
+
+      <div class="prints-layer" id="prints-layer"></div>
+
+      <div class="rail-hint" id="rail-hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m7 8-4 4 4 4"/>
+          <path d="m17 8 4 4-4 4"/>
+          <path d="M3 12h18"/>
+        </svg>
+        <span>Drag to see every print</span>
+      </div>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+      <div class="footer-cols intro-el intro-cols">
+        <div class="footer-col">
+          <div class="footer-label">Lab</div>
+          <button type="button" class="footer-link" data-print="0">Develop</button>
+          <button type="button" class="footer-link" data-print="5">Prints</button>
+          <button type="button" class="footer-link" data-print="3">Scanning</button>
+          <button type="button" class="footer-link" data-print="1">Film</button>
+          <button type="button" class="footer-link" data-print="2">FAQ</button>
+        </div>
+        <div class="footer-col">
+          <div class="footer-label">About</div>
+          <button type="button" class="footer-link" data-print="0">Our Lab</button>
+          <button type="button" class="footer-link" data-print="3">Process</button>
+          <button type="button" class="footer-link" data-print="4">People</button>
+          <button type="button" class="footer-link" data-print="5">Journal</button>
+        </div>
+        <div class="footer-col">
+          <div class="footer-label">Support</div>
+          <button type="button" class="footer-link" data-print="2">Contact</button>
+          <button type="button" class="footer-link" data-print="2">Hours</button>
+          <button type="button" class="footer-link" data-print="0">Location</button>
+          <button type="button" class="footer-link" data-print="1">Policies</button>
+        </div>
+      </div>
+
+      <h1 class="footer-h1 intro-el intro-footer-h1">
+        Bring a roll.<br>
+        Watch it appear.
+      </h1>
+    </footer>
+  </div>
+
+  <!-- Modal / Opened Print -->
+  <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-hint">
+    <div class="modal-dark" id="modal-dark"></div>
+    <div class="modal-safelight" id="modal-safelight"></div>
+    <div class="modal-stage" id="modal-stage">
+      <div class="modal-print-pos" id="modal-print-pos" role="button" tabindex="0" aria-label="Opened print">
+        <div class="modal-print-flipper" id="modal-flipper">
+          <div class="modal-face modal-front" id="modal-front">
+            <div class="modal-photo-slot" id="modal-photo-slot">
+              <img class="modal-fallback-img" id="modal-fallback-img" alt="" crossorigin="anonymous" />
+            </div>
+            <div class="card-face" id="modal-card-face" style="display:none">
+              <div class="card-note" id="modal-card-note">
+                <span>Drop your roll</span>
+                <span class="ln2">before noon</span>
+                <span class="ln3">prints by six</span>
+              </div>
+              <div class="mascot-wrap interactive" id="modal-mascot-wrap" role="button" tabindex="-1" aria-label="Hop mascot">
+                <img class="mascot-img" id="modal-mascot-img" alt="" />
+                <div class="mascot-eye top-edge left"><div class="mascot-pupil" id="modal-pupil-l"></div><div class="mascot-lid" id="modal-lid-l"></div></div>
+                <div class="mascot-eye top-edge right"><div class="mascot-pupil" id="modal-pupil-r"></div><div class="mascot-lid" id="modal-lid-r"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-face modal-back" id="modal-back">
+            <div class="modal-back-note" id="modal-back-note"></div>
+            <div class="modal-back-sig" id="modal-back-sig"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-controls" id="modal-controls">
+      <div class="modal-hint" id="modal-hint" aria-live="polite"></div>
+      <button type="button" class="modal-close-btn" id="modal-close-btn">Put it back</button>
+    </div>
+  </div>
+
+  <!-- Offscreen home for the single pre-warmed WebGL canvas -->
+  <div id="canvas-park">
+    <canvas id="dev-canvas" width="64" height="104"></canvas>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var COARSE = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    var isTouchInteraction = !!COARSE;
+
+    window.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "touch") isTouchInteraction = true;
+      else if (e.pointerType === "mouse") isTouchInteraction = false;
+    }, { passive: true, capture: true });
+
+    var ASSETS = {
+      darkroom: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261225_130944_79f6ef69-1682-44e3-92ec-a60002bda96f.png&w=1000&q=85",
+      camera: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261225_130952_a1b275bd-1b55-4604-b220-50857affde11.png&w=1000&q=85",
+      negatives: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261225_131000_9f1d99b9-28da-4e4f-86b1-a877e467399a.png&w=1000&q=85",
+      portrait: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261225_131007_86ac4689-24c4-4126-b588-2a350777ca63.png&w=1000&q=85",
+      friends: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261225_131015_027e13fa-50f4-43af-a517-dfb8b84e8b93.png&w=1000&q=85",
+      mascot: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261225_131017_99ea008f-152f-438e-980f-ad78e2847a58.png&w=640&q=85"
+    };
+
+    var REST_PARAGRAPH = "A film photo lab for people who still love the process. Drop off your roll, we\u2019ll develop it, print it, and have it ready the same day. A simple, reliable lab for film in the modern world.";
+
+    var PRINTS_DATA = [
+      {
+        id: 0,
+        key: "darkroom",
+        name: "Darkroom",
+        url: ASSETS.darkroom,
+        alt: "Man in an apron at red-lit developing trays, one hanging lamp. Open print",
+        para: "One red lamp, three trays, no hurry. Every roll is developed by hand in the room behind the counter.",
+        note: ["Tray one, ninety seconds.", "Rock it gently.", "Never open the door", "while the lamp is red."],
+        sig: "Back room",
+        isCard: false
+      },
+      {
+        id: 1,
+        key: "camera",
+        name: "Camera",
+        url: ASSETS.camera,
+        alt: "A silver film camera on a wooden table. Open print",
+        para: "No camera yet? Borrow one of ours for the weekend, already loaded, and bring it back with a full roll.",
+        note: ["Loaner no. 4.", "The meter sticks a bit,", "so trust your eyes.", "Back by Monday, please."],
+        sig: "Front desk",
+        isCard: false
+      },
+      {
+        id: 2,
+        key: "card",
+        name: "Contact card",
+        url: null,
+        alt: "Drop your roll before noon, prints by six. Open contact card",
+        para: "Drop your roll before noon and pick up the prints by six. Questions are welcome at the counter.",
+        note: ["Open Tuesday to Sunday,", "nine until seven.", "Ring the bell twice", "if the red light is on."],
+        sig: "See you soon",
+        isCard: true
+      },
+      {
+        id: 3,
+        key: "negatives",
+        name: "Negatives",
+        url: ASSETS.negatives,
+        alt: "Hand holding a strip of amber negatives up to a window with trees behind. Open print",
+        para: "Developing, scans and one set of prints share one simple price. You always get your negatives back.",
+        note: ["Hold them to the light.", "Frame three is the one.", "Print it big,", "leave the dust."],
+        sig: "Roll 218",
+        isCard: false
+      },
+      {
+        id: 4,
+        key: "portrait",
+        name: "Portrait",
+        url: ASSETS.portrait,
+        alt: "Smiling woman holding a camera against a grey wall with leaf shadows. Open print",
+        para: "Meet the regulars. Some come in with a roll a week, others with one that sat in a drawer for years.",
+        note: ["First roll in ten years.", "Thirty six frames,", "thirty four of them", "out of focus. Perfect."],
+        sig: "A regular",
+        isCard: false
+      },
+      {
+        id: 5,
+        key: "friends",
+        name: "Friends",
+        url: ASSETS.friends,
+        alt: "Two men laughing at a black and white print. Open print",
+        para: "We print the good ones and the odd ones. The odd ones usually end up on the fridge the longest.",
+        note: ["He said it was blank.", "It was not blank.", "Two copies please,", "one for each fridge."],
+        sig: "Table two",
+        isCard: false
+      }
+    ];
+
+    var SLOTS = [
+      { x: 169.5, hAbove: 252, restDeg: 7, raisedDeg: -3.5, z: 1 },
+      { x: 343.5, hAbove: 179, restDeg: -12.5, raisedDeg: -4.5, z: 2 },
+      { x: 598, hAbove: 222, restDeg: 4.5, raisedDeg: 2.5, z: 3 },
+      { x: 819, hAbove: 200, restDeg: -8, raisedDeg: 4.5, z: 5 },
+      { x: 1022, hAbove: 246, restDeg: -6.5, raisedDeg: 4, z: 4 },
+      { x: 1301, hAbove: 238, restDeg: 7.7, raisedDeg: 4.5, z: 6 }
+    ];
+
+    /* Math & easing helpers */
+    function clamp(v, a, b) {
+      return v < a ? a : (v > b ? b : v);
+    }
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    function makeBezier(p1x, p1y, p2x, p2y) {
+      var cx = 3 * p1x, bx = 3 * (p2x - p1x) - cx, ax = 1 - cx - bx;
+      var cy = 3 * p1y, by = 3 * (p2y - p1y) - cy, ay = 1 - cy - by;
+      function sampleX(t) { return ((ax * t + bx) * t + cx) * t; }
+      function sampleY(t) { return ((ay * t + by) * t + cy) * t; }
+      function sampleDX(t) { return (3 * ax * t + 2 * bx) * t + cx; }
+      return function (x) {
+        if (x <= 0) return 0;
+        if (x >= 1) return 1;
+        var t = x;
+        for (var i = 0; i < 6; i++) {
+          var err = sampleX(t) - x;
+          var d = sampleDX(t);
+          if (Math.abs(err) < 1e-5) break;
+          if (Math.abs(d) < 1e-6) break;
+          t = clamp(t - err / d, 0, 1);
+        }
+        return sampleY(t);
+      };
+    }
+
+    var easePop = makeBezier(0.42, 0, 0.58, 1);
+    var easeSlide = makeBezier(0.16, 0.84, 0.3, 1);
+    var easeFlight = makeBezier(0.45, 0, 0.15, 1);
+
+    /* DOM references */
+    var appEl = document.getElementById("app");
+    var stageEl = document.getElementById("stage");
+    var printsLayer = document.getElementById("prints-layer");
+    var paraWrap = document.getElementById("para-wrap");
+    var railHintEl = document.getElementById("rail-hint");
+    var logoLink = document.getElementById("logo-link");
+    var canvasPark = document.getElementById("canvas-park");
+    var devCanvas = document.getElementById("dev-canvas");
+
+    var modalEl = document.getElementById("modal");
+    var modalDark = document.getElementById("modal-dark");
+    var modalSafelight = document.getElementById("modal-safelight");
+    var modalPrintPos = document.getElementById("modal-print-pos");
+    var modalFlipper = document.getElementById("modal-flipper");
+    var modalFront = document.getElementById("modal-front");
+    var modalPhotoSlot = document.getElementById("modal-photo-slot");
+    var modalFallbackImg = document.getElementById("modal-fallback-img");
+    var modalCardFace = document.getElementById("modal-card-face");
+    var modalCardNote = document.getElementById("modal-card-note");
+    var modalMascotWrap = document.getElementById("modal-mascot-wrap");
+    var modalMascotImg = document.getElementById("modal-mascot-img");
+    var modalPupilL = document.getElementById("modal-pupil-l");
+    var modalPupilR = document.getElementById("modal-pupil-r");
+    var modalLidL = document.getElementById("modal-lid-l");
+    var modalLidR = document.getElementById("modal-lid-r");
+    var modalBackNote = document.getElementById("modal-back-note");
+    var modalBackSig = document.getElementById("modal-back-sig");
+    var modalControls = document.getElementById("modal-controls");
+    var modalHint = document.getElementById("modal-hint");
+    var modalCloseBtn = document.getElementById("modal-close-btn");
+
+    /* Paragraphs stack (0..5 = prints, 6 = rest) */
+    var paraEls = [];
+    for (var pi = 0; pi < 7; pi++) {
+      var pEl = document.createElement("p");
+      pEl.className = "para-item" + (pi === 6 ? " is-active" : "");
+      pEl.setAttribute("aria-hidden", pi === 6 ? "false" : "true");
+      pEl.textContent = pi === 6 ? REST_PARAGRAPH : PRINTS_DATA[pi].para;
+      paraWrap.appendChild(pEl);
+      paraEls.push(pEl);
+    }
+
+    var activeParaIdx = 6;
+    function setParagraph(printIdx) {
+      var next = (printIdx >= 0 && printIdx < 6) ? printIdx : 6;
+      if (next === activeParaIdx) return;
+      var oldEl = paraEls[activeParaIdx];
+      var newEl = paraEls[next];
+      oldEl.classList.remove("is-active");
+      oldEl.classList.add("leaving");
+      oldEl.setAttribute("aria-hidden", "true");
+      window.setTimeout(function () {
+        if (oldEl !== paraEls[activeParaIdx]) oldEl.classList.remove("leaving");
+      }, 240);
+      newEl.classList.remove("leaving");
+      void newEl.offsetWidth;
+      newEl.classList.add("is-active");
+      newEl.setAttribute("aria-hidden", "false");
+      activeParaIdx = next;
+    }
+
+    /* Build print elements */
+    var printState = [];
+    var rowMascotWrap = null;
+    var rowMascotImg = null;
+    var rowPupilL = null, rowPupilR = null;
+    var rowLidL = null, rowLidR = null;
+    var rowCardNote = null;
+
+    var photoImages = {}; // printId -> HTMLImageElement
+
+    for (var i = 0; i < PRINTS_DATA.length; i++) {
+      var data = PRINTS_DATA[i];
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "print-card" + (data.isCard ? " is-card" : "");
+      btn.setAttribute("aria-label", data.alt);
+      btn.setAttribute("data-print-id", String(data.id));
+
+      var imgEl = null;
+      var innerEl = null;
+
+      if (data.isCard) {
+        var face = document.createElement("div");
+        face.className = "card-face";
+
+        var note = document.createElement("div");
+        note.className = "card-note";
+        note.innerHTML = '<span>Drop your roll</span><span class="ln2">before noon</span><span class="ln3">prints by six</span>';
+        face.appendChild(note);
+        rowCardNote = note;
+
+        var mWrap = document.createElement("div");
+        mWrap.className = "mascot-wrap";
+        var mImg = document.createElement("img");
+        mImg.className = "mascot-img";
+        mImg.alt = "";
+        mImg.decoding = "async";
+        mImg.src = ASSETS.mascot;
+        mWrap.appendChild(mImg);
+
+        var eL = document.createElement("div");
+        eL.className = "mascot-eye top-edge left";
+        var pL = document.createElement("div");
+        pL.className = "mascot-pupil";
+        var lL = document.createElement("div");
+        lL.className = "mascot-lid";
+        eL.appendChild(pL);
+        eL.appendChild(lL);
+
+        var eR = document.createElement("div");
+        eR.className = "mascot-eye top-edge right";
+        var pR = document.createElement("div");
+        pR.className = "mascot-pupil";
+        var lR = document.createElement("div");
+        lR.className = "mascot-lid";
+        eR.appendChild(pR);
+        eR.appendChild(lR);
+
+        mWrap.appendChild(eL);
+        mWrap.appendChild(eR);
+        face.appendChild(mWrap);
+        btn.appendChild(face);
+
+        rowMascotWrap = mWrap;
+        rowMascotImg = mImg;
+        rowPupilL = pL;
+        rowPupilR = pR;
+        rowLidL = lL;
+        rowLidR = lR;
+      } else {
+        innerEl = document.createElement("div");
+        innerEl.className = "print-inner";
+        imgEl = document.createElement("img");
+        imgEl.className = "print-img";
+        imgEl.alt = "";
+        imgEl.crossOrigin = "anonymous";
+        imgEl.decoding = "async";
+        imgEl.src = data.url;
+        innerEl.appendChild(imgEl);
+        btn.appendChild(innerEl);
+        photoImages[data.id] = imgEl;
+      }
+
+      printsLayer.appendChild(btn);
+
+      printState.push({
+        id: data.id,
+        data: data,
+        el: btn,
+        innerEl: innerEl,
+        imgEl: imgEl,
+        slot: i, // current slot index (re-ordered via drag)
+        pop: 0, // linear progress 0..1
+        popVis: 0, // eased 0..1
+        leanX: 0, leanVx: 0,
+        leanRot: 0, leanVrot: 0,
+        cx: 0, cy: 0, rot: 0, // actual rendered center/angle (deg)
+        homeCx: 0, homeCy: 0, homeRot: 0,
+        restCx: 0, restCy: 0, restRot: 0,
+        raisedCx: 0, raisedCy: 0, raisedRot: 0,
+        // Drag & throw state
+        offsetX: 0, offsetY: 0,
+        velX: 0, velY: 0,
+        dragRot: 0,
+        returning: false,
+        dragging: false,
+        zBoost: false,
+        // Rail / slide cache
+        lastTransform: "",
+        lastZ: -1,
+        lastFilter: "",
+        lastOpacity: "",
+        slideDone: REDUCED,
+        devDone: REDUCED
+      });
+    }
+
+    modalMascotImg.src = ASSETS.mascot;
+
+    /* Layout state */
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    var isPortrait = (vw / vh) <= (21 / 20);
+    var isTablet = isPortrait && vw >= 600;
+    var u = 1;
+    var stageW = vw;
+    var stageH = vh;
+    var pw = 232;
+    var ph = 232 / 0.62;
+    var borderPx = 0;
+
+    /* Rail state (portrait) */
+    var railSpacing = 158;
+    var railPos = 1; // starts centered on second print (index 1, Camera)
+    var railTarget = 1;
+    var railVel = 0;
+    var railDragging = false;
+    var railActive = false; // starts at rest until user swipes/taps/focuses
+    var railHintShown = false;
+    var railHintDismissed = false;
+    var railWheelTimer = null;
+
+    function getPrintAtSlot(slotIdx) {
+      for (var k = 0; k < printState.length; k++) {
+        if (printState[k].slot === slotIdx) return printState[k];
+      }
+      return null;
+    }
+
+    function computeSlotGeometry(slotIdx) {
+      var s = SLOTS[slotIdx];
+      var restRad = s.restDeg * Math.PI / 180;
+      var raisedRad = s.raisedDeg * Math.PI / 180;
+      var hScale = pw / (232 * u);
+
+      var topX = (s.x / 1440) * stageW;
+      var topY = stageH - s.hAbove * hScale * u;
+
+      var restCx = topX - (ph * 0.5) * Math.sin(restRad);
+      var restCy = topY + (ph * 0.5) * Math.cos(restRad);
+
+      var halfHRot = (pw * 0.5) * Math.abs(Math.sin(raisedRad)) + (ph * 0.5) * Math.cos(raisedRad);
+      var raisedCy = stageH - 8 * u - halfHRot;
+      var raisedCx = topX - Math.sin(restRad) * 0.28 * ph;
+
+      return {
+        topX: topX,
+        restCx: restCx,
+        restCy: restCy,
+        restRot: s.restDeg,
+        raisedCx: raisedCx,
+        raisedCy: raisedCy,
+        raisedRot: s.raisedDeg,
+        z: s.z
+      };
+    }
+
+    function computeRailGeometry(slotIdx, currentRailPos) {
+      var delta = slotIdx - currentRailPos;
+      var centerCx = stageW * 0.5 + delta * railSpacing;
+      var restDeg = SLOTS[slotIdx].restDeg * 0.65;
+      var raisedDeg = 0;
+      var restTopY = stageH - 228 * u;
+      var restRad = restDeg * Math.PI / 180;
+      var restCx = centerCx;
+      var restCy = restTopY + (ph * 0.5) * Math.cos(restRad);
+      var raisedCy = stageH - 12 * u - (ph * 0.5);
+      return {
+        restCx: restCx,
+        restCy: restCy,
+        restRot: restDeg,
+        raisedCx: centerCx,
+        raisedCy: raisedCy,
+        raisedRot: raisedDeg,
+        z: Math.round(10 - Math.abs(delta))
+      };
+    }
+
+    function updateLayout() {
+      vw = window.innerWidth;
+      vh = window.innerHeight;
+      isPortrait = (vw / vh) <= (21 / 20);
+      isTablet = isPortrait && vw >= 600;
+
+      if (isPortrait) {
+        if (isTablet) {
+          u = Math.min(vw / 470, vh / 660);
+        } else {
+          u = Math.min(vw / 390, 1.55);
+        }
+      } else {
+        u = Math.min(vw / 1440, Math.max(vh / 900, 0.62));
+      }
+
+      document.documentElement.style.setProperty("--u", u + "px");
+      document.body.classList.toggle("is-portrait", isPortrait);
+      document.body.classList.toggle("is-tablet", isTablet);
+      document.body.classList.toggle("short-landscape", !isPortrait && vh < 560);
+
+      stageW = stageEl.clientWidth || vw;
+      stageH = stageEl.clientHeight || vh;
+
+      if (isPortrait) {
+        pw = 164 * u;
+        ph = pw / 0.62;
+        railSpacing = 158 * u;
+      } else {
+        var mult = stageH > 634 * u ? Math.min(1.18, stageH / (634 * u)) : 1;
+        pw = 232 * u * mult;
+        ph = pw / 0.62;
+      }
+
+      borderPx = pw * 0.03;
+
+      for (var k = 0; k < printState.length; k++) {
+        var p = printState[k];
+        p.el.style.width = pw + "px";
+        p.el.style.height = ph + "px";
+        if (p.data.isCard) {
+          if (rowCardNote) rowCardNote.style.fontSize = (pw * 0.0905) + "px";
+        } else if (p.innerEl) {
+          p.innerEl.style.left = borderPx + "px";
+          p.innerEl.style.top = borderPx + "px";
+          p.innerEl.style.right = borderPx + "px";
+          p.innerEl.style.bottom = borderPx + "px";
+        }
+      }
+
+      if (modal.open || modal.phase !== "closed") {
+        computeModalTarget();
+        applyModalStaticSizing();
+      }
+    }
+
+    /* WebGL 1 Developing Engine */
+    var GRID_W = 64;
+    var GRID_H = 104;
+    var chemGrid = new Float32Array(GRID_W * GRID_H);
+    var devGrid = new Float32Array(GRID_W * GRID_H);
+    var devBytes = new Uint8Array(GRID_W * GRID_H);
+    var devDirty = false;
+
+    var gl = null;
+    var glReady = false;
+    var glProg = null;
+    var glTexPhoto = {};
+    var glTexDev = null;
+    var glUniforms = {};
+    var glDpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
+    var VERT_SRC = [
+      "attribute vec2 aPos;",
+      "varying vec2 vUv;",
+      "void main() {",
+      "  vec2 uv = aPos * 0.5 + 0.5;",
+      "  vUv = vec2(uv.x, 1.0 - uv.y);",
+      "  gl_Position = vec4(aPos, 0.0, 1.0);",
+      "}"
+    ].join("\n");
+
+    var FRAG_SRC = [
+      "precision mediump float;",
+      "varying vec2 vUv;",
+      "uniform sampler2D uPhoto;",
+      "uniform sampler2D uDev;",
+      "uniform vec2 uCoverScale;",
+      "uniform vec2 uCoverOffset;",
+      "uniform float uLight;",
+      "uniform float uPreFade;",
+      "",
+      "float hash(vec2 p) {",
+      "  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);",
+      "}",
+      "",
+      "float vnoise(vec2 p) {",
+      "  vec2 i = floor(p);",
+      "  vec2 f = fract(p);",
+      "  vec2 u = f * f * (3.0 - 2.0 * f);",
+      "  return mix(",
+      "    mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),",
+      "    mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),",
+      "    u.y",
+      "  );",
+      "}",
+      "",
+      "void main() {",
+      "  vec2 pUv = vUv * uCoverScale + uCoverOffset;",
+      "  vec3 tex = texture2D(uPhoto, pUv).rgb;",
+      "  float lum = dot(tex, vec3(0.299, 0.587, 0.114));",
+      "",
+      "  float devRaw = texture2D(uDev, vUv).r;",
+      "  float n1 = vnoise(vUv * vec2(9.0, 15.0));",
+      "  float n2 = vnoise(vUv * vec2(26.0, 42.0));",
+      "  float n = (n1 * 0.6 + n2 * 0.4) * 2.0 - 1.0;",
+      "  float midWeight = 4.0 * devRaw * (1.0 - devRaw);",
+      "  float d = clamp(devRaw + n * 0.24 * midWeight, 0.0, 1.0);",
+      "",
+      "  float startT = 0.62 * lum;",
+      "  float reveal = smoothstep(startT, startT + 0.38, d);",
+      "  reveal = clamp(max(reveal, uPreFade), 0.0, 1.0);",
+      "",
+      "  float grain = (hash(vUv * vec2(320.0, 520.0)) - 0.5) * 0.032;",
+      "  vec3 paper = vec3(0.955, 0.945, 0.915) + vec3(grain);",
+      "",
+      "  vec3 warmBW = vec3(lum) * vec3(1.04, 1.00, 0.93);",
+      "  float colorMix = smoothstep(0.62, 1.0, max(d, uPreFade));",
+      "  vec3 photoCol = mix(warmBW, tex, colorMix);",
+      "",
+      "  vec3 col = mix(paper, photoCol, reveal);",
+      "",
+      "  // Faint wet sheen on half-developed areas",
+      "  float sheen = smoothstep(0.18, 0.5, devRaw) * (1.0 - smoothstep(0.5, 0.88, devRaw));",
+      "  float sheenSpec = sheen * (0.045 + 0.035 * n1);",
+      "  col += vec3(sheenSpec);",
+      "",
+      "  // Safelight illumination centered at (0.46, 0.30)",
+      "  vec2 lampVec = (vUv - vec2(0.46, 0.30)) * vec2(1.0, 1.45);",
+      "  float lampDist = length(lampVec);",
+      "  float lampFalloff = mix(1.18, 0.52, clamp(lampDist * 1.15, 0.0, 1.0));",
+      "  float outLum = dot(col, vec3(0.299, 0.587, 0.114));",
+      "  vec3 safeCol = outLum * vec3(0.86, 0.15, 0.09) * lampFalloff;",
+      "",
+      "  vec3 finalCol = mix(safeCol, col, clamp(uLight, 0.0, 1.0));",
+      "  gl_FragColor = vec4(finalCol, 1.0);",
+      "}"
+    ].join("\n");
+
+    function initWebGL() {
+      try {
+        var opts = { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false };
+        gl = devCanvas.getContext("webgl", opts) || devCanvas.getContext("experimental-webgl", opts);
+        if (!gl) return false;
+
+        var vs = gl.createShader(gl.VERTEX_SHADER);
+        gl.shaderSource(vs, VERT_SRC);
+        gl.compileShader(vs);
+        if (!gl.getShaderParameter(vs, gl.COMPILE_STATUS)) return false;
+
+        var fs = gl.createShader(gl.FRAGMENT_SHADER);
+        gl.shaderSource(fs, FRAG_SRC);
+        gl.compileShader(fs);
+        if (!gl.getShaderParameter(fs, gl.COMPILE_STATUS)) return false;
+
+        glProg = gl.createProgram();
+        gl.attachShader(glProg, vs);
+        gl.attachShader(glProg, fs);
+        gl.linkProgram(glProg);
+        if (!gl.getProgramParameter(glProg, gl.LINK_STATUS)) return false;
+
+        gl.useProgram(glProg);
+
+        var triBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, triBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+
+        var aPos = gl.getAttribLocation(glProg, "aPos");
+        gl.enableVertexAttribArray(aPos);
+        gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+        glUniforms.uPhoto = gl.getUniformLocation(glProg, "uPhoto");
+        glUniforms.uDev = gl.getUniformLocation(glProg, "uDev");
+        glUniforms.uCoverScale = gl.getUniformLocation(glProg, "uCoverScale");
+        glUniforms.uCoverOffset = gl.getUniformLocation(glProg, "uCoverOffset");
+        glUniforms.uLight = gl.getUniformLocation(glProg, "uLight");
+        glUniforms.uPreFade = gl.getUniformLocation(glProg, "uPreFade");
+
+        gl.uniform1i(glUniforms.uPhoto, 0);
+        gl.uniform1i(glUniforms.uDev, 1);
+
+        // Development texture (64 x 104, LUMINANCE, LINEAR, CLAMP_TO_EDGE)
+        gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+        glTexDev = gl.createTexture();
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, glTexDev);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, GRID_W, GRID_H, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, devBytes);
+
+        // Upload all 5 photos once and prewarm draw each
+        var ids = [0, 1, 3, 4, 5];
+        for (var k = 0; k < ids.length; k++) {
+          var id = ids[k];
+          var img = photoImages[id];
+          if (!img || !img.complete || img.naturalWidth === 0) continue;
+          var tex = gl.createTexture();
+          gl.activeTexture(gl.TEXTURE0);
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+          glTexPhoto[id] = { tex: tex, w: img.naturalWidth, h: img.naturalHeight };
+          gl.uniform2f(glUniforms.uCoverScale, 1, 1);
+          gl.uniform2f(glUniforms.uCoverOffset, 0, 0);
+          gl.uniform1f(glUniforms.uLight, 1);
+          gl.uniform1f(glUniforms.uPreFade, 1);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+        }
+
+        glReady = Object.keys(glTexPhoto).length > 0;
+        return glReady;
+      } catch (err) {
+        glReady = false;
+        return false;
+      }
+    }
+
+    function updateCanvasSize(photoW, photoH) {
+      if (!gl || !glReady) return;
+      glDpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      var cw = Math.max(64, Math.round(photoW * glDpr));
+      var ch = Math.max(64, Math.round(photoH * glDpr));
+      if (devCanvas.width !== cw || devCanvas.height !== ch) {
+        devCanvas.width = cw;
+        devCanvas.height = ch;
+      }
+      gl.viewport(0, 0, devCanvas.width, devCanvas.height);
+    }
+
+    function renderWebGL(printId, lightVal, preFadeVal) {
+      if (!glReady || !gl || !glTexPhoto[printId]) return;
+      var entry = glTexPhoto[printId];
+      var cAspect = devCanvas.width / Math.max(1, devCanvas.height);
+      var iAspect = entry.w / Math.max(1, entry.h);
+      var sx = 1, sy = 1, ox = 0, oy = 0;
+      if (iAspect > cAspect) {
+        sx = cAspect / iAspect;
+        ox = (1 - sx) * 0.5;
+      } else {
+        sy = iAspect / cAspect;
+        oy = (1 - sy) * 0.5;
+      }
+
+      gl.useProgram(glProg);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, entry.tex);
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, glTexDev);
+      if (devDirty) {
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, GRID_W, GRID_H, gl.LUMINANCE, gl.UNSIGNED_BYTE, devBytes);
+        devDirty = false;
+      }
+      gl.uniform2f(glUniforms.uCoverScale, sx, sy);
+      gl.uniform2f(glUniforms.uCoverOffset, ox, oy);
+      gl.uniform1f(glUniforms.uLight, lightVal);
+      gl.uniform1f(glUniforms.uPreFade, preFadeVal);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+
+    function paintChemBrush(nx, ny) {
+      // Radius = 15% of photo width; grid aspect matches photo aspect
+      var r = 0.15 * GRID_W;
+      var r2 = r * r;
+      var cx = nx * (GRID_W - 1);
+      var cy = ny * (GRID_H - 1);
+      var x0 = Math.max(0, Math.floor(cx - r));
+      var x1 = Math.min(GRID_W - 1, Math.ceil(cx + r));
+      var y0 = Math.max(0, Math.floor(cy - r));
+      var y1 = Math.min(GRID_H - 1, Math.ceil(cy + r));
+      for (var y = y0; y <= y1; y++) {
+        var dy = y - cy;
+        var row = y * GRID_W;
+        for (var x = x0; x <= x1; x++) {
+          var dx = x - cx;
+          var d2 = dx * dx + dy * dy;
+          if (d2 >= r2) continue;
+          var s = 1 - d2 / r2;
+          var idx = row + x;
+          if (s > chemGrid[idx]) chemGrid[idx] = s;
+        }
+      }
+    }
+
+    function resetDevGrids(fill) {
+      var val = fill ? 1 : 0;
+      var byte = fill ? 255 : 0;
+      for (var i = 0; i < chemGrid.length; i++) {
+        chemGrid[i] = val;
+        devGrid[i] = val;
+        devBytes[i] = byte;
+      }
+      devDirty = true;
+    }
+
+    /* Interaction & Animation State */
+    var startTime = 0;
+    var started = false;
+    var lastFrameTime = 0;
+    var lastInputTime = 0;
+    var hoveredId = -1;
+    var focusedId = -1;
+    var linkHoverId = -1;
+    var waveFade = 0; // 0 = off, 1 = on
+
+    var pointerX = vw * 0.5;
+    var pointerY = vh * 0.5;
+    var pointerInStage = false;
+
+    /* Mascot state */
+    var pupilX = 0, pupilY = 0;
+    var hopActive = false;
+    var hopStart = 0;
+    var blinkActive = false;
+    var blinkStart = 0;
+
+    function triggerMascotHop() {
+      if (REDUCED) return;
+      hopActive = true;
+      hopStart = performance.now();
+      blinkActive = true;
+      blinkStart = hopStart + 180;
+    }
+
+    /* Modal state */
+    var modal = {
+      open: false,
+      phase: "closed", // "closed" | "opening" | "open" | "closing"
+      printId: -1,
+      printObj: null,
+      prevFocusEl: null,
+      startRect: { cx: 0, cy: 0, w: 0, h: 0, rot: 0 },
+      target: { cx: 0, cy: 0, w: 0, h: 0, rot: -1.4 },
+      phaseStart: 0,
+      openedAt: 0,
+      lastRubAt: 0,
+      hasRubbed: false,
+      lastRubX: 0.5,
+      lastRubY: 0.5,
+      prevRubX: -1,
+      prevRubY: -1,
+      rubbingPointer: false,
+      isCard: false,
+      useWebGL: false,
+      devPhase: "blank", // "blank" | "rubbing" | "autofinish" | "done"
+      autoStart: 0,
+      autoOriginX: 0.5,
+      autoOriginY: 0.5,
+      lightVal: 0, // 0 = safelight, 1 = normal
+      safelightAlpha: 0,
+      darkAlpha: 0,
+      borderMix: 0, // 0 = #FBFAF7, 1 = rgb(205,62,44)
+      finishedAt: 0,
+      flipped: false,
+      flipFrom: 0,
+      flipTo: 0,
+      flipCurrent: 0,
+      flipStart: 0,
+      flipping: false,
+      controlsShown: false
+    };
+
+    function computeModalTarget() {
+      var maxH = Math.min(
+        vh - Math.max(112, vh * 0.20),
+        Math.min(vw * 0.84, 620) / 0.62,
+        1000
+      );
+      var targetW = maxH * 0.62;
+      modal.target.w = targetW;
+      modal.target.h = maxH;
+      modal.target.cx = vw * 0.5;
+      modal.target.cy = vh * 0.5 - 12;
+      modal.target.rot = -1.4;
+    }
+
+    function applyModalStaticSizing() {
+      var w = modal.target.w;
+      var h = modal.target.h;
+      modalPrintPos.style.width = w + "px";
+      modalPrintPos.style.height = h + "px";
+
+      var pad = modal.isCard ? 0 : w * 0.03;
+      modalFront.style.padding = pad + "px";
+
+      if (modal.isCard) {
+        modalCardNote.style.fontSize = (w * 0.0905) + "px";
+      }
+
+      modalBackNote.style.fontSize = (w * 0.07) + "px";
+      modalBackSig.style.fontSize = (w * 0.052) + "px";
+
+      var bottomEdge = modal.target.cy + h * 0.5;
+      modalControls.style.top = (bottomEdge + 16) + "px";
+
+      if (!modal.isCard && modal.useWebGL) {
+        updateCanvasSize(w - pad * 2, h - pad * 2);
+      }
+    }
+
+    function updateModalHint() {
+      if (!modal.open && modal.phase !== "opening") return;
+      if (modal.isCard || modal.devPhase === "done" || !modal.useWebGL || REDUCED) {
+        modalHint.textContent = isTouchInteraction
+          ? "Tap the print to turn it over"
+          : "Click the print to turn it over";
+      } else {
+        modalHint.textContent = isTouchInteraction
+          ? "Rub the paper with your finger"
+          : "Rub the paper to bring up the picture";
+      }
+    }
+
+    function startAutoFinish() {
+      if (modal.devPhase === "autofinish" || modal.devPhase === "done") return;
+      modal.devPhase = "autofinish";
+      modal.autoStart = performance.now();
+      modal.autoOriginX = modal.hasRubbed ? modal.lastRubX : 0.5;
+      modal.autoOriginY = modal.hasRubbed ? modal.lastRubY : 0.5;
+    }
+
+    function openPrint(printId, returnFocusEl) {
+      if (modal.phase !== "closed") return;
+      var p = printState[printId];
+      if (!p) return;
+
+      modal.prevFocusEl = returnFocusEl || document.activeElement || p.el;
+      modal.printId = printId;
+      modal.printObj = p;
+      modal.isCard = p.data.isCard;
+      modal.open = true;
+      modal.phase = REDUCED ? "open" : "opening";
+      modal.phaseStart = performance.now();
+      modal.openedAt = modal.phaseStart;
+      modal.lastRubAt = 0;
+      modal.hasRubbed = false;
+      modal.prevRubX = -1;
+      modal.prevRubY = -1;
+      modal.lastRubX = 0.5;
+      modal.lastRubY = 0.5;
+      modal.rubbingPointer = false;
+      modal.flipped = false;
+      modal.flipFrom = 0;
+      modal.flipTo = 0;
+      modal.flipCurrent = 0;
+      modal.flipping = false;
+      modal.controlsShown = false;
+      modal.finishedAt = 0;
+      modalFlipper.style.transform = "rotateY(0deg)";
+
+      // Capture exact current screen position of the print
+      var sRect = stageEl.getBoundingClientRect();
+      modal.startRect.cx = sRect.left + p.cx;
+      modal.startRect.cy = sRect.top + p.cy;
+      modal.startRect.w = pw;
+      modal.startRect.h = ph;
+      modal.startRect.rot = p.rot;
+
+      computeModalTarget();
+
+      // Configure front & back content
+      modalFront.classList.toggle("is-card", modal.isCard);
+      modalPhotoSlot.style.display = modal.isCard ? "none" : "block";
+      modalCardFace.style.display = modal.isCard ? "block" : "none";
+
+      modalBackNote.innerHTML = p.data.note.map(function (ln) {
+        return "<span>" + ln + "</span>";
+      }).join("");
+      modalBackSig.textContent = p.data.sig;
+
+      modal.useWebGL = !modal.isCard && glReady && !!glTexPhoto[printId] && !REDUCED;
+
+      if (!modal.isCard) {
+        modalFallbackImg.src = p.data.url;
+        if (modal.useWebGL) {
+          modalFallbackImg.style.display = "none";
+          modalPhotoSlot.appendChild(devCanvas);
+          resetDevGrids(false);
+          modal.devPhase = "rubbing";
+          modal.lightVal = 0;
+          modal.safelightAlpha = 0;
+          modal.borderMix = 0;
+        } else {
+          modalFallbackImg.style.display = "block";
+          canvasPark.appendChild(devCanvas);
+          modal.devPhase = "done";
+          modal.lightVal = 1;
+          modal.safelightAlpha = 0;
+          modal.borderMix = 0;
+        }
+      } else {
+        canvasPark.appendChild(devCanvas);
+        modal.devPhase = "done";
+        modal.lightVal = 1;
+        modal.safelightAlpha = 0;
+        modal.borderMix = 0;
+      }
+
+      applyModalStaticSizing();
+      if (modal.useWebGL) {
+        renderWebGL(modal.printId, 0, 1);
+      }
+
+      p.el.classList.add("is-hidden");
+      document.body.classList.add("modal-open");
+      modalEl.classList.add("is-open");
+      modalEl.setAttribute("aria-hidden", "false");
+      modalEl.style.opacity = "1";
+      modalControls.classList.remove("is-visible");
+      updateModalHint();
+
+      if (REDUCED) {
+        modal.darkAlpha = 1;
+        modal.safelightAlpha = 0;
+        modal.borderMix = 0;
+        modalDark.style.opacity = "1";
+        modalSafelight.style.opacity = "0";
+        modalControls.classList.add("is-visible");
+        modal.controlsShown = true;
+        var t = modal.target;
+        modalPrintPos.style.transform = "translate3d(" + (t.cx - t.w * 0.5) + "px," + (t.cy - t.h * 0.5) + "px,0) rotate(" + t.rot + "deg)";
+      }
+
+      modalPrintPos.focus({ preventScroll: true });
+      dismissRailHint();
+    }
+
+    function closeModal() {
+      if (modal.phase === "closed" || modal.phase === "closing") return;
+      modal.phase = "closing";
+      modal.phaseStart = performance.now();
+      modal.controlsShown = false;
+      modalControls.classList.remove("is-visible");
+      modal.rubbingPointer = false;
+
+      // Return target = raised place in row
+      var p = modal.printObj;
+      if (p) {
+        var geom = isPortrait ? computeRailGeometry(p.slot, railPos) : computeSlotGeometry(p.slot);
+        var sRect = stageEl.getBoundingClientRect();
+        modal.startRect.cx = sRect.left + geom.raisedCx;
+        modal.startRect.cy = sRect.top + geom.raisedCy;
+        modal.startRect.w = pw;
+        modal.startRect.h = ph;
+        modal.startRect.rot = geom.raisedRot;
+      }
+
+      // Flip back to front during close flight
+      if (modal.flipCurrent !== 0) {
+        modal.flipFrom = modal.flipCurrent;
+        modal.flipTo = 0;
+        modal.flipping = true;
+        modal.flipStart = modal.phaseStart;
+        modal.flipped = false;
+      }
+
+      if (REDUCED) {
+        finishCloseModal();
+      }
+    }
+
+    function finishCloseModal() {
+      var p = modal.printObj;
+      var prevFocus = modal.prevFocusEl;
+      modal.open = false;
+      modal.phase = "closed";
+      modal.printId = -1;
+      modal.printObj = null;
+      modalEl.classList.remove("is-open");
+      modalEl.setAttribute("aria-hidden", "true");
+      modalEl.style.opacity = "0";
+      modalDark.style.opacity = "0";
+      modalSafelight.style.opacity = "0";
+      document.body.classList.remove("modal-open");
+      canvasPark.appendChild(devCanvas);
+
+      if (p) {
+        p.el.classList.remove("is-hidden");
+        // Put at raised position briefly so it smoothly drops into pocket
+        if (!REDUCED) {
+          p.pop = 1;
+          p.popVis = 1;
+        }
+        hoveredId = -1;
+      }
+
+      if (prevFocus && typeof prevFocus.focus === "function") {
+        prevFocus.focus({ preventScroll: true });
+      }
+    }
+
+    function triggerFlip() {
+      modal.flipped = !modal.flipped;
+      modal.flipFrom = modal.flipCurrent;
+      modal.flipTo = modal.flipped ? 180 : 0;
+      modal.flipping = true;
+      modal.flipStart = performance.now();
+      if (REDUCED) {
+        modal.flipCurrent = modal.flipTo;
+        modal.flipping = false;
+        modalFlipper.style.transform = "rotateY(" + modal.flipCurrent + "deg)";
+      }
+    }
+
+    /* Hit testing on desktop (exact rotated box check) */
+    function pointInRotRect(px, py, cx, cy, w, h, deg) {
+      var rad = -deg * Math.PI / 180;
+      var c = Math.cos(rad), s = Math.sin(rad);
+      var dx = px - cx, dy = py - cy;
+      var lx = dx * c - dy * s;
+      var ly = dx * s + dy * c;
+      return Math.abs(lx) <= w * 0.5 && Math.abs(ly) <= h * 0.5;
+    }
+
+    function hitTestDesktop(sx, sy) {
+      if (sy < 0 || sy > stageH || sx < 0 || sx > stageW) return -1;
+      var ordered = printState.slice().sort(function (a, b) {
+        return SLOTS[b.slot].z - SLOTS[a.slot].z;
+      });
+      var raisedId = activeRaisedId();
+      for (var k = 0; k < ordered.length; k++) {
+        var p = ordered[k];
+        if (pointInRotRect(sx, sy, p.restCx, p.restCy, pw, ph, p.restRot)) {
+          return p.id;
+        }
+        if (p.id === raisedId) {
+          // Raised shape extended down to the pocket line
+          var topY = p.raisedCy - ph * 0.5;
+          var extH = Math.max(ph, stageH - topY);
+          var extCy = topY + extH * 0.5;
+          if (pointInRotRect(sx, sy, p.raisedCx, extCy, pw, extH, p.raisedRot)) {
+            return p.id;
+          }
+        }
+      }
+      return -1;
+    }
+
+    function activeRaisedId() {
+      if (modal.phase !== "closed") return -1;
+      if (isPortrait) {
+        if (!railActive) return -1;
+        var sIdx = clamp(Math.round(railTarget), 0, 5);
+        var p = getPrintAtSlot(sIdx);
+        return p ? p.id : -1;
+      }
+      if (linkHoverId >= 0) return linkHoverId;
+      if (hoveredId >= 0) return hoveredId;
+      if (focusedId >= 0) return focusedId;
+      return -1;
+    }
+
+    function dismissRailHint() {
+      if (!railHintDismissed) {
+        railHintDismissed = true;
+        railHintEl.classList.remove("is-visible");
+      }
+    }
+
+    /* Drag / Throw / Re-order state (Desktop) */
+    var dragInfo = {
+      active: false,
+      moved: false,
+      printObj: null,
+      pointerId: -1,
+      startX: 0, startY: 0,
+      lastX: 0, lastY: 0,
+      lastT: 0,
+      grabOffsetX: 0, grabOffsetY: 0,
+      downOnMascot: false
+    };
+
+    /* Mobile rail swipe state */
+    var railSwipe = {
+      active: false,
+      decided: false,
+      horizontal: false,
+      pointerId: -1,
+      startX: 0, startY: 0,
+      startRail: 0,
+      lastX: 0, lastT: 0,
+      vel: 0,
+      moved: false
+    };
+
+    function shiftSlots(movedPrint, targetSlot) {
+      var from = movedPrint.slot;
+      if (from === targetSlot) return;
+      var dir = targetSlot > from ? 1 : -1;
+      for (var k = 0; k < printState.length; k++) {
+        var o = printState[k];
+        if (o === movedPrint) continue;
+        if (dir === 1 && o.slot > from && o.slot <= targetSlot) {
+          o.slot -= 1;
+        } else if (dir === -1 && o.slot < from && o.slot >= targetSlot) {
+          o.slot += 1;
+        }
+      }
+      movedPrint.slot = targetSlot;
+    }
+
+    function findNearestSlotForX(cx, currentSlot) {
+      var best = currentSlot;
+      var currX = computeSlotGeometry(currentSlot).restCx;
+      var bestDist = Math.abs(cx - currX);
+      var hyst = 24 * u;
+      for (var s = 0; s < SLOTS.length; s++) {
+        if (s === currentSlot) continue;
+        var sx = computeSlotGeometry(s).restCx;
+        var d = Math.abs(cx - sx);
+        if (d + hyst < bestDist) {
+          bestDist = d;
+          best = s;
+        }
+      }
+      return best;
+    }
+
+    /* Pointer listeners */
+    document.addEventListener("pointermove", function (e) {
+      pointerX = e.clientX;
+      pointerY = e.clientY;
+      lastInputTime = performance.now();
+      if (e.pointerType === "mouse" && modal.phase === "closed") {
+        waveFade = Math.max(0, waveFade - 0.12);
+      }
+
+      // Rubbing on opened print
+      if (modal.phase === "open" && modal.useWebGL && !modal.isCard && modal.devPhase === "rubbing") {
+        var rect = modalPhotoSlot.getBoundingClientRect();
+        if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+          var nx = clamp((e.clientX - rect.left) / Math.max(1, rect.width), 0, 1);
+          var ny = clamp((e.clientY - rect.top) / Math.max(1, rect.height), 0, 1);
+          if (modal.prevRubX >= 0) {
+            var dx = nx - modal.prevRubX;
+            var dy = ny - modal.prevRubY;
+            var dist = Math.hypot(dx, dy);
+            var steps = Math.max(1, Math.ceil(dist / 0.025));
+            for (var st = 1; st <= steps; st++) {
+              var t = st / steps;
+              paintChemBrush(modal.prevRubX + dx * t, modal.prevRubY + dy * t);
+            }
+          } else {
+            paintChemBrush(nx, ny);
+          }
+          modal.prevRubX = nx;
+          modal.prevRubY = ny;
+          modal.lastRubX = nx;
+          modal.lastRubY = ny;
+          modal.lastRubAt = performance.now();
+          modal.hasRubbed = true;
+        } else {
+          modal.prevRubX = -1;
+          modal.prevRubY = -1;
+        }
+        return;
+      }
+
+      if (modal.phase !== "closed") return;
+
+      // Mobile rail swipe
+      if (isPortrait && railSwipe.active && e.pointerId === railSwipe.pointerId) {
+        var dxR = e.clientX - railSwipe.startX;
+        var dyR = e.clientY - railSwipe.startY;
+        if (!railSwipe.decided && (Math.abs(dxR) > 6 || Math.abs(dyR) > 6)) {
+          railSwipe.decided = true;
+          railSwipe.horizontal = Math.abs(dxR) >= Math.abs(dyR);
+          if (railSwipe.horizontal) {
+            railDragging = true;
+            railActive = true;
+            dismissRailHint();
+          }
+        }
+        if (railSwipe.horizontal) {
+          railSwipe.moved = true;
+          var nowR = performance.now();
+          var dtR = Math.max(0.008, (nowR - railSwipe.lastT) / 1000);
+          var rawPos = railSwipe.startRail - dxR / railSpacing;
+          var nextPos = clamp(rawPos, -0.35, 5.35);
+          railSwipe.vel = lerp(railSwipe.vel, (nextPos - railPos) / dtR, 0.45);
+          railPos = nextPos;
+          railTarget = clamp(Math.round(railPos), 0, 5);
+          setParagraph(getPrintAtSlot(railTarget).id);
+          railSwipe.lastX = e.clientX;
+          railSwipe.lastT = nowR;
+        }
+        return;
+      }
+
+      // Desktop drag
+      if (!isPortrait && dragInfo.active && e.pointerId === dragInfo.pointerId) {
+        var p = dragInfo.printObj;
+        var movedDist = Math.hypot(e.clientX - dragInfo.startX, e.clientY - dragInfo.startY);
+        if (!dragInfo.moved && movedDist > 6) {
+          dragInfo.moved = true;
+          p.dragging = true;
+          p.returning = false;
+          p.zBoost = true;
+          p.el.classList.add("is-dragging");
+        }
+        if (dragInfo.moved) {
+          var nowD = performance.now();
+          var dtD = Math.max(0.008, (nowD - dragInfo.lastT) / 1000);
+          var sRect = stageEl.getBoundingClientRect();
+          var targetCx = (e.clientX - sRect.left) - dragInfo.grabOffsetX;
+          var targetCy = (e.clientY - sRect.top) - dragInfo.grabOffsetY;
+          var instVx = clamp((targetCx - p.cx) / dtD, -2600, 2600);
+          var instVy = clamp((targetCy - p.cy) / dtD, -2600, 2600);
+          p.velX = lerp(p.velX, instVx, 0.5);
+          p.velY = lerp(p.velY, instVy, 0.5);
+          p.cx = targetCx;
+          p.cy = targetCy;
+          p.dragRot = clamp(p.velX * 0.008, -14, 14);
+          dragInfo.lastX = e.clientX;
+          dragInfo.lastY = e.clientY;
+          dragInfo.lastT = nowD;
+
+          var newSlot = findNearestSlotForX(p.cx, p.slot);
+          if (newSlot !== p.slot) {
+            shiftSlots(p, newSlot);
+          }
+          var newHome = computeSlotGeometry(p.slot);
+          p.offsetX = p.cx - newHome.restCx;
+          p.offsetY = p.cy - newHome.restCy;
+        }
+        return;
+      }
+
+      // Desktop hover hit test
+      if (!isPortrait && e.pointerType === "mouse") {
+        var stRect = stageEl.getBoundingClientRect();
+        var sx = e.clientX - stRect.left;
+        var sy = e.clientY - stRect.top;
+        pointerInStage = (sx >= 0 && sx <= stRect.width && sy >= 0 && sy <= stRect.height);
+        if (pointerInStage) {
+          hoveredId = hitTestDesktop(sx, sy);
+        } else {
+          hoveredId = -1;
+        }
+      }
+    }, { passive: true });
+
+    stageEl.addEventListener("pointerleave", function () {
+      if (!dragInfo.active && !isPortrait) {
+        hoveredId = -1;
+        pointerInStage = false;
+      }
+    });
+
+    stageEl.addEventListener("pointerdown", function (e) {
+      lastInputTime = performance.now();
+      if (modal.phase !== "closed") return;
+      if (e.target.closest(".nav")) return;
+
+      if (isPortrait) {
+        if (e.button !== 0 && e.pointerType === "mouse") return;
+        railSwipe.active = true;
+        railSwipe.decided = false;
+        railSwipe.horizontal = false;
+        railSwipe.pointerId = e.pointerId;
+        railSwipe.startX = e.clientX;
+        railSwipe.startY = e.clientY;
+        railSwipe.startRail = railPos;
+        railSwipe.lastX = e.clientX;
+        railSwipe.lastT = performance.now();
+        railSwipe.vel = 0;
+        railSwipe.moved = false;
+        return;
+      }
+
+      if (e.button !== 0) return;
+      var cardBtn = e.target.closest(".print-card");
+      if (!cardBtn) return;
+
+      var id = Number(cardBtn.getAttribute("data-print-id"));
+      var p = printState[id];
+      if (!p) return;
+
+      var hitMascot = !!e.target.closest(".mascot-wrap.interactive");
+      var sRect = stageEl.getBoundingClientRect();
+      dragInfo.active = true;
+      dragInfo.moved = false;
+      dragInfo.printObj = p;
+      dragInfo.pointerId = e.pointerId;
+      dragInfo.startX = e.clientX;
+      dragInfo.startY = e.clientY;
+      dragInfo.lastX = e.clientX;
+      dragInfo.lastY = e.clientY;
+      dragInfo.lastT = performance.now();
+      dragInfo.grabOffsetX = (e.clientX - sRect.left) - p.cx;
+      dragInfo.grabOffsetY = (e.clientY - sRect.top) - p.cy;
+      dragInfo.downOnMascot = hitMascot;
+    });
+
+    function endPointerInteraction(e) {
+      if (isPortrait && railSwipe.active && e.pointerId === railSwipe.pointerId) {
+        var wasMoved = railSwipe.moved;
+        var vel = railSwipe.vel;
+        railSwipe.active = false;
+        railDragging = false;
+        if (wasMoved) {
+          var predicted = railPos + vel * 0.2;
+          railTarget = clamp(Math.round(predicted), 0, 5);
+          railVel = vel;
+          setParagraph(getPrintAtSlot(railTarget).id);
+        } else {
+          // Check tap on a print
+          var tappedBtn = e.target && e.target.closest ? e.target.closest(".print-card") : null;
+          if (tappedBtn) {
+            var hitMascotM = !!e.target.closest(".mascot-wrap.interactive");
+            var tid = Number(tappedBtn.getAttribute("data-print-id"));
+            if (hitMascotM && tid === 2) {
+              triggerMascotHop();
+            } else {
+              var tp = printState[tid];
+              if (tp) {
+                railActive = true;
+                dismissRailHint();
+                if (tp.slot !== Math.round(railTarget)) {
+                  railTarget = tp.slot;
+                  setParagraph(tid);
+                } else {
+                  openPrint(tid, tp.el);
+                }
+              }
+            }
+          }
+        }
+        return;
+      }
+
+      if (!isPortrait && dragInfo.active && e.pointerId === dragInfo.pointerId) {
+        var p = dragInfo.printObj;
+        var moved = dragInfo.moved;
+        var onMascot = dragInfo.downOnMascot;
+        dragInfo.active = false;
+        dragInfo.printObj = null;
+
+        if (moved && p) {
+          p.dragging = false;
+          p.el.classList.remove("is-dragging");
+          // Predict landing slot 0.09s ahead
+          var predX = p.cx + clamp(p.velX, -2600, 2600) * 0.09;
+          var landSlot = findNearestSlotForX(predX, p.slot);
+          if (landSlot !== p.slot) {
+            shiftSlots(p, landSlot);
+          }
+          var newHome = computeSlotGeometry(p.slot);
+          p.offsetX = p.cx - newHome.restCx;
+          p.offsetY = p.cy - newHome.restCy;
+          p.velX = clamp(p.velX, -2600, 2600);
+          p.velY = clamp(p.velY, -2600, 2600);
+          p.returning = true;
+          p.zBoost = true;
+        } else if (p) {
+          if (onMascot && p.data.isCard && p.popVis > 0.2) {
+            triggerMascotHop();
+          } else {
+            openPrint(p.id, p.el);
+          }
+        }
+      }
+    }
+
+    window.addEventListener("pointerup", endPointerInteraction);
+    window.addEventListener("pointercancel", endPointerInteraction);
+
+    /* Trackpad horizontal scroll on portrait rail */
+    stageEl.addEventListener("wheel", function (e) {
+      if (!isPortrait || modal.phase !== "closed") return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 2) {
+        e.preventDefault();
+        railActive = true;
+        dismissRailHint();
+        railPos = clamp(railPos + e.deltaX / railSpacing, -0.35, 5.35);
+        railTarget = clamp(Math.round(railPos), 0, 5);
+        railVel = 0;
+        setParagraph(getPrintAtSlot(railTarget).id);
+        window.clearTimeout(railWheelTimer);
+        railWheelTimer = window.setTimeout(function () {
+          railTarget = clamp(Math.round(railPos), 0, 5);
+        }, 120);
+      }
+    }, { passive: false });
+
+    /* Nav & Footer links */
+    var allLinks = document.querySelectorAll("[data-print]");
+    for (var li = 0; li < allLinks.length; li++) {
+      (function (el) {
+        var pid = Number(el.getAttribute("data-print"));
+        el.addEventListener("pointerenter", function (ev) {
+          if (ev.pointerType === "mouse" && !isPortrait && modal.phase === "closed") {
+            linkHoverId = pid;
+            lastInputTime = performance.now();
+          }
+        });
+        el.addEventListener("pointerleave", function () {
+          if (linkHoverId === pid) linkHoverId = -1;
+        });
+        el.addEventListener("focus", function () {
+          if (!isPortrait && modal.phase === "closed") {
+            linkHoverId = pid;
+          }
+        });
+        el.addEventListener("blur", function () {
+          if (linkHoverId === pid) linkHoverId = -1;
+        });
+        el.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          if (isPortrait) {
+            var targetPrint = printState[pid];
+            if (targetPrint) {
+              railActive = true;
+              railTarget = targetPrint.slot;
+              railPos = targetPrint.slot;
+            }
+          }
+          openPrint(pid, el);
+        });
+      })(allLinks[li]);
+    }
+
+    logoLink.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (modal.phase !== "closed") closeModal();
+      window.scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" });
+    });
+
+    /* Keyboard focus & navigation on prints */
+    for (var pk = 0; pk < printState.length; pk++) {
+      (function (p) {
+        p.el.addEventListener("focus", function () {
+          focusedId = p.id;
+          if (isPortrait) {
+            railActive = true;
+            railTarget = p.slot;
+          }
+          setParagraph(p.id);
+        });
+        p.el.addEventListener("blur", function () {
+          if (focusedId === p.id) focusedId = -1;
+        });
+        p.el.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            var nextSlot = clamp(p.slot + (e.key === "ArrowRight" ? 1 : -1), 0, 5);
+            var np = getPrintAtSlot(nextSlot);
+            if (np) np.el.focus();
+          } else if (e.key === "Enter") {
+            e.preventDefault();
+            openPrint(p.id, p.el);
+          } else if (e.key === " ") {
+            e.preventDefault();
+            openPrint(p.id, p.el);
+          }
+        });
+      })(printState[pk]);
+    }
+
+    /* Modal clicks & mascot hop */
+    modalMascotWrap.addEventListener("pointerdown", function (e) {
+      e.stopPropagation();
+    });
+    modalMascotWrap.addEventListener("click", function (e) {
+      e.stopPropagation();
+      triggerMascotHop();
+    });
+
+    modalPrintPos.addEventListener("click", function (e) {
+      if (modal.phase !== "open") return;
+      if (e.target.closest("#modal-mascot-wrap")) return;
+      if (!modal.isCard && modal.useWebGL && (modal.devPhase === "rubbing" || modal.devPhase === "blank")) {
+        startAutoFinish();
+      } else {
+        triggerFlip();
+      }
+    });
+
+    modalPrintPos.addEventListener("keydown", function (e) {
+      if (modal.phase !== "open") return;
+      if (e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        if (!modal.isCard && modal.useWebGL && modal.devPhase === "rubbing") {
+          startAutoFinish();
+        } else {
+          triggerFlip();
+        }
+      }
+    });
+
+    modalCloseBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      closeModal();
+    });
+
+    modalEl.addEventListener("click", function (e) {
+      if (modal.phase !== "open") return;
+      if (e.target === modalDark || e.target === modalSafelight || e.target === modalEl) {
+        closeModal();
+      }
+    });
+
+    window.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && modal.phase !== "closed") {
+        e.preventDefault();
+        closeModal();
+      }
+    });
+
+    /* Single animation-frame loop */
+    function tick(now) {
+      requestAnimationFrame(tick);
+      if (!started) return;
+
+      var dt = lastFrameTime ? Math.min(0.05, (now - lastFrameTime) / 1000) : 0.016;
+      lastFrameTime = now;
+      var elapsed = (now - startTime) / 1000;
+
+      // Mobile hint pill after 3s
+      if (isPortrait && !railHintShown && !railHintDismissed && elapsed >= 3.0) {
+        railHintShown = true;
+        railHintEl.classList.add("is-visible");
+      }
+
+      // Idle wave on desktop
+      var waveTarget = (!REDUCED && !isPortrait && modal.phase === "closed" && elapsed > 4.2 && (now - lastInputTime) > 3500 && hoveredId === -1 && linkHoverId === -1 && focusedId === -1 && !dragInfo.active) ? 1 : 0;
+      if (waveTarget > waveFade) {
+        waveFade = Math.min(1, waveFade + dt / 0.6);
+      } else {
+        waveFade = Math.max(0, waveFade - dt / 0.4);
+      }
+
+      var waveCenterSlot = -10;
+      if (waveFade > 0.001) {
+        var waveCycle = (elapsed - 4.2) % 6.0;
+        if (waveCycle >= 0 && waveCycle < 2.2) {
+          waveCenterSlot = -0.8 + waveCycle * 3.5;
+        }
+      }
+
+      // Rail spring (portrait)
+      if (isPortrait && !railDragging) {
+        var rF = -120 * (railPos - railTarget) - 22 * railVel;
+        railVel += rF * dt;
+        railPos += railVel * dt;
+        if (Math.abs(railPos - railTarget) < 0.0005 && Math.abs(railVel) < 0.002) {
+          railPos = railTarget;
+          railVel = 0;
+        }
+      }
+
+      // Update active paragraph on desktop
+      var targetRaised = activeRaisedId();
+      if (modal.phase === "closed" && !isPortrait) {
+        setParagraph(targetRaised);
+      }
+
+      // Update every print
+      var raisedSlot = targetRaised >= 0 ? printState[targetRaised].slot : -1;
+
+      for (var k = 0; k < printState.length; k++) {
+        var p = printState[k];
+        var geom = isPortrait ? computeRailGeometry(p.slot, railPos) : computeSlotGeometry(p.slot);
+        p.restCx = geom.restCx;
+        p.restCy = geom.restCy;
+        p.restRot = geom.restRot;
+        p.raisedCx = geom.raisedCx;
+        p.raisedCy = geom.raisedCy;
+        p.raisedRot = geom.raisedRot;
+
+        // Pop progress
+        var wantsPop = (p.id === targetRaised) && !p.dragging && !p.returning;
+        if (REDUCED) {
+          p.pop = wantsPop ? 1 : 0;
+          p.popVis = p.pop;
+        } else {
+          if (wantsPop) {
+            p.pop = Math.min(1, p.pop + dt / 0.25);
+          } else {
+            p.pop = Math.max(0, p.pop - dt / 0.24);
+          }
+          p.popVis = easePop(p.pop);
+        }
+
+        // Neighbor lean spring (desktop)
+        var targetLeanX = 0;
+        var targetLeanRot = 0;
+        if (!isPortrait && raisedSlot >= 0 && p.slot !== raisedSlot && !p.dragging) {
+          var distSlots = p.slot - raisedSlot;
+          var absD = Math.abs(distSlots);
+          var sgn = distSlots > 0 ? 1 : -1;
+          targetLeanX = sgn * (20 * u) / absD;
+          targetLeanRot = sgn * 2.4 / absD;
+        }
+        if (REDUCED) {
+          p.leanX = targetLeanX; p.leanVx = 0;
+          p.leanRot = targetLeanRot; p.leanVrot = 0;
+        } else {
+          var ax = -210 * (p.leanX - targetLeanX) - 29 * p.leanVx;
+          p.leanVx += ax * dt;
+          p.leanX += p.leanVx * dt;
+          var ar = -210 * (p.leanRot - targetLeanRot) - 29 * p.leanVrot;
+          p.leanVrot += ar * dt;
+          p.leanRot += p.leanVrot * dt;
+        }
+
+        // Idle wave offset
+        var waveY = 0;
+        var waveRot = 0;
+        if (waveFade > 0.001 && waveCenterSlot > -5) {
+          var wd = p.slot - waveCenterSlot;
+          var bell = Math.exp(-wd * wd * 0.95) * waveFade;
+          waveY = -24 * u * bell;
+          waveRot = 1.6 * bell;
+        }
+
+        // Entrance slide-up from pocket
+        var slideY = 0;
+        if (!p.slideDone) {
+          var slideStart = 0.25 + 0.11 * p.slot;
+          var st = (elapsed - slideStart) / 0.85;
+          if (st <= 0) {
+            slideY = ph * 0.72;
+          } else if (st >= 1) {
+            slideY = 0;
+            p.slideDone = true;
+          } else {
+            slideY = ph * 0.72 * (1 - easeSlide(st));
+          }
+        }
+
+        // Photo developing filter in pocket
+        if (p.imgEl && !p.devDone) {
+          var devStart = 0.25 + 0.11 * p.slot + 0.55;
+          var dtNorm = (elapsed - devStart) / 1.9;
+          if (dtNorm <= 0) {
+            var op0 = "0";
+            var fl0 = "grayscale(1) brightness(2.6) contrast(1.5)";
+            if (p.lastOpacity !== op0) { p.imgEl.style.opacity = op0; p.lastOpacity = op0; }
+            if (p.lastFilter !== fl0) { p.imgEl.style.filter = fl0; p.lastFilter = fl0; }
+          } else if (dtNorm >= 1) {
+            if (p.lastOpacity !== "1") { p.imgEl.style.opacity = "1"; p.lastOpacity = "1"; }
+            if (p.lastFilter !== "none") { p.imgEl.style.filter = "none"; p.lastFilter = "none"; }
+            p.devDone = true;
+          } else {
+            var ev = easePop(dtNorm);
+            var op, gr, br, co;
+            if (ev < 0.45) {
+              var a = ev / 0.45;
+              op = lerp(0, 0.75, a);
+              gr = 1;
+              br = lerp(2.6, 1.7, a);
+              co = lerp(1.5, 1.25, a);
+            } else {
+              var b = (ev - 0.45) / 0.55;
+              op = lerp(0.75, 1, b);
+              gr = lerp(1, 0, b);
+              br = lerp(1.7, 1, b);
+              co = lerp(1.25, 1, b);
+            }
+            var opStr = op.toFixed(3);
+            var flStr = "grayscale(" + gr.toFixed(3) + ") brightness(" + br.toFixed(3) + ") contrast(" + co.toFixed(3) + ")";
+            if (p.lastOpacity !== opStr) { p.imgEl.style.opacity = opStr; p.lastOpacity = opStr; }
+            if (p.lastFilter !== flStr) { p.imgEl.style.filter = flStr; p.lastFilter = flStr; }
+          }
+        } else if (p.imgEl && p.devDone && p.lastOpacity !== "1") {
+          p.imgEl.style.opacity = "1";
+          p.imgEl.style.filter = "none";
+          p.lastOpacity = "1";
+          p.lastFilter = "none";
+        }
+
+        // Base center & angle
+        var baseCx = lerp(geom.restCx, geom.raisedCx, p.popVis) + p.leanX;
+        var baseCy = lerp(geom.restCy, geom.raisedCy, p.popVis) + waveY + slideY;
+        var baseRot = lerp(geom.restRot, geom.raisedRot, p.popVis) + p.leanRot + waveRot;
+
+        // Drag / throw spring override
+        if (p.dragging) {
+          baseRot = p.dragRot;
+        } else if (p.returning) {
+          var sfx = -95 * p.offsetX - 17 * p.velX;
+          var sfy = -95 * p.offsetY - 17 * p.velY;
+          p.velX += sfx * dt;
+          p.velY += sfy * dt;
+          p.offsetX += p.velX * dt;
+          p.offsetY += p.velY * dt;
+          p.dragRot = lerp(p.dragRot, 0, Math.min(1, dt * 10));
+          p.cx = baseCx + p.offsetX;
+          p.cy = baseCy + p.offsetY;
+          p.rot = lerp(baseRot, p.dragRot, clamp(Math.hypot(p.offsetX, p.offsetY) / 40, 0, 1));
+          if (Math.hypot(p.offsetX, p.offsetY) < 0.7 && Math.hypot(p.velX, p.velY) < 12) {
+            p.offsetX = 0; p.offsetY = 0;
+            p.velX = 0; p.velY = 0;
+            p.returning = false;
+            p.zBoost = false;
+          }
+        } else {
+          p.cx = baseCx;
+          p.cy = baseCy;
+          p.rot = baseRot;
+        }
+
+        var tx = p.cx - pw * 0.5;
+        var ty = p.cy - ph * 0.5;
+        var tr = "translate3d(" + tx.toFixed(2) + "px," + ty.toFixed(2) + "px,0) rotate(" + p.rot.toFixed(3) + "deg)";
+        if (p.lastTransform !== tr) {
+          p.el.style.transform = tr;
+          p.lastTransform = tr;
+        }
+
+        var zVal = p.zBoost ? 100 : geom.z;
+        if (p.lastZ !== zVal) {
+          p.el.style.zIndex = String(zVal);
+          p.lastZ = zVal;
+        }
+      }
+
+      // Mascot eye tracking & hop
+      var cardObj = printState[2];
+      var cardRaisedOrOpen = (cardObj.popVis > 0.25) || (modal.isCard && modal.phase !== "closed");
+      if (rowMascotWrap) {
+        rowMascotWrap.classList.toggle("interactive", cardObj.popVis > 0.2 && modal.phase === "closed");
+      }
+
+      var targetPupilX = 0, targetPupilY = 0;
+      if (cardRaisedOrOpen) {
+        var activeMascot = (modal.isCard && modal.phase !== "closed") ? modalMascotWrap : rowMascotWrap;
+        if (activeMascot) {
+          var mr = activeMascot.getBoundingClientRect();
+          var eyeCx = mr.left + mr.width * 0.5;
+          var eyeCy = mr.top + mr.height * 0.48;
+          var edx = pointerX - eyeCx;
+          var edy = pointerY - eyeCy;
+          var edist = Math.hypot(edx, edy);
+          var maxMove = mr.width * 0.124 * 0.58 * 0.32;
+          if (edist > 1) {
+            var mag = Math.min(maxMove, edist * 0.08);
+            targetPupilX = (edx / edist) * mag;
+            targetPupilY = (edy / edist) * mag;
+          }
+        }
+      }
+      pupilX += (targetPupilX - pupilX) * 0.22;
+      pupilY += (targetPupilY - pupilY) * 0.22;
+      var pTr = "translate3d(" + pupilX.toFixed(2) + "px," + pupilY.toFixed(2) + "px,0)";
+      if (rowPupilL) { rowPupilL.style.transform = pTr; rowPupilR.style.transform = pTr; }
+      if (modalPupilL) { modalPupilL.style.transform = pTr; modalPupilR.style.transform = pTr; }
+
+      // Mascot hop animation (0.9s)
+      if (hopActive) {
+        var ht = (now - hopStart) / 900;
+        var sxH = 1, syH = 1, yH = 0, rH = 0;
+        var mH = (modal.isCard && modal.phase !== "closed") ? modalMascotWrap.clientHeight : rowMascotWrap.clientHeight;
+        if (ht >= 1) {
+          hopActive = false;
+        } else if (ht < 0.14) {
+          var q = easePop(ht / 0.14);
+          sxH = lerp(1, 1.12, q); syH = lerp(1, 0.84, q);
+        } else if (ht < 0.42) {
+          var q2 = (ht - 0.14) / 0.28;
+          var arc = Math.sin(q2 * Math.PI);
+          yH = -0.42 * mH * arc;
+          rH = -9 * arc;
+          sxH = lerp(1.12, 0.96, arc); syH = lerp(0.84, 1.06, arc);
+        } else if (ht < 0.56) {
+          var q3 = (ht - 0.42) / 0.14;
+          var sq = Math.sin(q3 * Math.PI);
+          sxH = lerp(1, 1.10, sq); syH = lerp(1, 0.87, sq);
+        } else if (ht < 0.78) {
+          var q4 = (ht - 0.56) / 0.22;
+          var arc2 = Math.sin(q4 * Math.PI);
+          yH = -0.13 * mH * arc2;
+          rH = 5 * arc2;
+        } else {
+          var q5 = (ht - 0.78) / 0.22;
+          yH = 0; rH = lerp(1, 0, q5) * 0;
+          sxH = 1; syH = 1;
+        }
+        var mTr = "translate3d(0," + yH.toFixed(1) + "px,0) rotate(" + rH.toFixed(2) + "deg) scale(" + sxH.toFixed(3) + "," + syH.toFixed(3) + ")";
+        if (rowMascotWrap) rowMascotWrap.style.transform = mTr;
+        if (modalMascotWrap) modalMascotWrap.style.transform = mTr;
+      } else {
+        if (rowMascotWrap && rowMascotWrap.style.transform !== "") rowMascotWrap.style.transform = "";
+        if (modalMascotWrap && modalMascotWrap.style.transform !== "") modalMascotWrap.style.transform = "";
+      }
+
+      // Mascot blink (0.22s)
+      if (blinkActive) {
+        var bt = (now - blinkStart) / 220;
+        var bVal = 0;
+        if (bt >= 1) {
+          blinkActive = false;
+          bVal = 0;
+        } else if (bt > 0) {
+          bVal = Math.sin(bt * Math.PI);
+        }
+        var lTr = "scaleY(" + bVal.toFixed(3) + ")";
+        if (rowLidL) { rowLidL.style.transform = lTr; rowLidR.style.transform = lTr; }
+        if (modalLidL) { modalLidL.style.transform = lTr; modalLidR.style.transform = lTr; }
+      }
+
+      // Modal flight, safelight, developing shader, flip
+      if (modal.phase !== "closed") {
+        var curCx = modal.target.cx, curCy = modal.target.cy;
+        var curW = modal.target.w, curH = modal.target.h;
+        var curRot = modal.target.rot;
+        var flightPreFade = 0;
+
+        if (modal.phase === "opening") {
+          var ot = (now - modal.phaseStart) / 700;
+          var oe = easeFlight(clamp(ot, 0, 1));
+          curCx = lerp(modal.startRect.cx, modal.target.cx, oe);
+          curCy = lerp(modal.startRect.cy, modal.target.cy, oe);
+          curW = lerp(modal.startRect.w, modal.target.w, oe);
+          curH = lerp(modal.startRect.h, modal.target.h, oe);
+          curRot = lerp(modal.startRect.rot, modal.target.rot, oe);
+          modal.darkAlpha = oe;
+
+          if (modal.useWebGL && !modal.isCard) {
+            modal.safelightAlpha = clamp((now - modal.phaseStart) / 550, 0, 1);
+            modal.borderMix = modal.safelightAlpha;
+            flightPreFade = clamp(1 - (now - modal.phaseStart) / 600, 0, 1);
+          }
+
+          if (ot >= 1) {
+            modal.phase = "open";
+            modal.darkAlpha = 1;
+            if (!modal.controlsShown) {
+              modal.controlsShown = true;
+              modalControls.classList.add("is-visible");
+            }
+          }
+        } else if (modal.phase === "open") {
+          modal.darkAlpha = 1;
+          flightPreFade = clamp(1 - (now - modal.openedAt) / 600, 0, 1);
+
+          // Develop integration
+          if (modal.useWebGL && !modal.isCard) {
+            if (modal.devPhase === "rubbing") {
+              var sumDev = 0;
+              var step = dt / 0.95;
+              var len = devGrid.length;
+              var changed = false;
+              for (var gi = 0; gi < len; gi++) {
+                var cVal = chemGrid[gi];
+                if (cVal > 0 && devGrid[gi] < 1) {
+                  var nextD = devGrid[gi] + cVal * step;
+                  if (nextD > 1) nextD = 1;
+                  devGrid[gi] = nextD;
+                  devBytes[gi] = Math.round(nextD * 255);
+                  changed = true;
+                }
+                sumDev += devGrid[gi];
+              }
+              if (changed) devDirty = true;
+
+              var avgDev = sumDev / len;
+              var timeSinceOpen = (now - modal.openedAt) / 1000;
+              var timeSinceRub = modal.hasRubbed ? (now - modal.lastRubAt) / 1000 : 0;
+
+              if (avgDev >= 0.50 || (modal.hasRubbed && timeSinceRub >= 2.6) || (!modal.hasRubbed && timeSinceOpen >= 4.5)) {
+                startAutoFinish();
+              }
+            } else if (modal.devPhase === "autofinish") {
+              var at = (now - modal.autoStart) / 1000;
+              var maxR = 1.45;
+              var curR = clamp(at, 0, 1.05) * maxR;
+              var soft = 0.22;
+              var ox = modal.autoOriginX;
+              var oy = modal.autoOriginY;
+              var allFull = true;
+              for (var ry = 0; ry < GRID_H; ry++) {
+                var ny = ry / (GRID_H - 1);
+                var rowOff = ry * GRID_W;
+                for (var rx = 0; rx < GRID_W; rx++) {
+                  var nx = rx / (GRID_W - 1);
+                  var d = Math.hypot((nx - ox) * 0.62, ny - oy);
+                  var target = clamp((curR - d) / soft + 0.5, 0, 1);
+                  var idx2 = rowOff + rx;
+                  if (target > devGrid[idx2]) {
+                    devGrid[idx2] = target;
+                    devBytes[idx2] = Math.round(target * 255);
+                    devDirty = true;
+                  }
+                  if (devGrid[idx2] < 0.999) allFull = false;
+                }
+              }
+              if (at >= 1.05 || allFull) {
+                resetDevGrids(true);
+                modal.devPhase = "done";
+                modal.finishedAt = now;
+                updateModalHint();
+              }
+            } else if (modal.devPhase === "done") {
+              var ft = clamp((now - modal.finishedAt) / 900, 0, 1);
+              modal.lightVal = ft;
+              modal.safelightAlpha = 1 - ft;
+              modal.borderMix = 1 - ft;
+            }
+          }
+        } else if (modal.phase === "closing") {
+          var ct = (now - modal.phaseStart) / 550;
+          var ce = easeFlight(clamp(ct, 0, 1));
+          curCx = lerp(modal.target.cx, modal.startRect.cx, ce);
+          curCy = lerp(modal.target.cy, modal.startRect.cy, ce);
+          curW = lerp(modal.target.w, modal.startRect.w, ce);
+          curH = lerp(modal.target.h, modal.startRect.h, ce);
+          curRot = lerp(modal.target.rot, modal.startRect.rot, ce);
+          modal.darkAlpha = 1 - ce;
+          modal.safelightAlpha *= (1 - ce * 0.12);
+          modal.borderMix *= (1 - ce);
+          if (ct >= 1) {
+            finishCloseModal();
+            return;
+          }
+        }
+
+        // Apply modal transforms & colors
+        var scX = curW / Math.max(1, modal.target.w);
+        var scY = curH / Math.max(1, modal.target.h);
+        modalPrintPos.style.transform =
+          "translate3d(" + (curCx - modal.target.w * 0.5).toFixed(2) + "px," +
+          (curCy - modal.target.h * 0.5).toFixed(2) + "px,0) rotate(" +
+          curRot.toFixed(3) + "deg) scale(" + scX.toFixed(4) + "," + scY.toFixed(4) + ")";
+
+        modalDark.style.opacity = modal.darkAlpha.toFixed(3);
+        modalSafelight.style.opacity = modal.safelightAlpha.toFixed(3);
+
+        if (!modal.isCard) {
+          var rB = Math.round(lerp(251, 205, modal.borderMix));
+          var gB = Math.round(lerp(250, 62, modal.borderMix));
+          var bB = Math.round(lerp(247, 44, modal.borderMix));
+          modalFront.style.backgroundColor = "rgb(" + rB + "," + gB + "," + bB + ")";
+        }
+
+        // Flip animation (0.65s, 5% growth halfway)
+        if (modal.flipping) {
+          var flt = (now - modal.flipStart) / 650;
+          if (flt >= 1) {
+            modal.flipCurrent = modal.flipTo;
+            modal.flipping = false;
+            modalFlipper.style.transform = "rotateY(" + modal.flipCurrent.toFixed(2) + "deg)";
+          } else {
+            var fle = easeFlight(flt);
+            modal.flipCurrent = lerp(modal.flipFrom, modal.flipTo, fle);
+            var fScale = 1 + 0.05 * Math.sin(flt * Math.PI);
+            modalFlipper.style.transform = "scale(" + fScale.toFixed(4) + ") rotateY(" + modal.flipCurrent.toFixed(2) + "deg)";
+          }
+        }
+
+        // Draw WebGL frame
+        if (modal.useWebGL && !modal.isCard) {
+          renderWebGL(modal.printId, modal.lightVal, flightPreFade);
+        }
+      }
+    }
+
+    /* Resize handling */
+    var resizeRaf = 0;
+    window.addEventListener("resize", function () {
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(function () {
+        resizeRaf = 0;
+        updateLayout();
+      });
+    });
+
+    /* Preload fonts + all 5 photos + mascot (start anyway after 6 s) */
+    function waitForImage(img) {
+      return new Promise(function (resolve) {
+        if (!img) { resolve(); return; }
+        if (img.complete && img.naturalWidth > 0) {
+          if (img.decode) img.decode().then(resolve, resolve);
+          else resolve();
+          return;
+        }
+        var done = false;
+        function fin() { if (!done) { done = true; resolve(); } }
+        img.addEventListener("load", function () {
+          if (img.decode) img.decode().then(fin, fin);
+          else fin();
+        }, { once: true });
+        img.addEventListener("error", fin, { once: true });
+      });
+    }
+
+    function startApp() {
+      if (started) return;
+      started = true;
+      updateLayout();
+      initWebGL();
+      startTime = performance.now();
+      lastInputTime = startTime;
+      lastFrameTime = startTime;
+      appEl.classList.add("ready");
+      if (REDUCED) {
+        for (var i = 0; i < printState.length; i++) {
+          if (printState[i].imgEl) {
+            printState[i].imgEl.style.opacity = "1";
+            printState[i].imgEl.style.filter = "none";
+          }
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    updateLayout();
+
+    var loaders = [];
+    if (document.fonts && document.fonts.ready) {
+      loaders.push(document.fonts.ready);
+    }
+    var photoKeys = [0, 1, 3, 4, 5];
+    for (var pk2 = 0; pk2 < photoKeys.length; pk2++) {
+      loaders.push(waitForImage(photoImages[photoKeys[pk2]]));
+    }
+    if (rowMascotImg) loaders.push(waitForImage(rowMascotImg));
+
+    var timeoutId = window.setTimeout(startApp, 6000);
+    Promise.all(loaders).then(function () {
+      window.clearTimeout(timeoutId);
+      startApp();
+    });
+  })();
+  </script>
+</body>
+</html>
